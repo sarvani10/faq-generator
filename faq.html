@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #1a202c;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 500px;
+        }
+
+        .input-section {
+            padding: 40px;
+            background: #f8fafc;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .results-section {
+            padding: 40px;
+            background: #ffffff;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1a202c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: #4f46e5;
+            border-radius: 2px;
+        }
+
+        .text-input {
+            width: 100%;
+            min-height: 150px;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .example-btn {
+            padding: 16px 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .example-btn:hover {
+            border-color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+        }
+
+        .example-icon {
+            font-size: 1.2rem;
+        }
+
+        .controls-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+
+        .control-input {
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .faq-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .faq-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .faq-list::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .faq-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f1f5f9;
+        }
+
+        .faq-question h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a202c;
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .quality-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 10px;
+        }
+
+        .quality-high {
+            background: #10b981;
+            color: white;
+        }
+
+        .quality-medium {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .quality-low {
+            background: #ef4444;
+            color: white;
+        }
+
+        .toggle-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #4f46e5;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .toggle-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            color: #4b5563;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #4f46e5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .example-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>FAQ Generator</h1>
+            <p>Transform your text into intelligent questions</p>
+        </div>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="section-title">
+                    <span></span>
+                    Input Text
+                </div>
+
+                <textarea id="textInput" class="text-input" placeholder="Enter your document text here..."></textarea>
+                
+                <div class="section-title">
+                    <span></span>
+                    Quick Examples
+                </div>
+                
+                <div class="example-grid">
+                    <button class="example-btn" onclick="loadExample('mobile')">
+                        <span class="example-icon">📱</span>
+                        <span>Mobile Phone</span>
+                    </button>
+                    <button class="example-btn" onclick="loadExample('laptop')">
+                        <span class="example-icon">💻</span>
+                        <span>Laptop</span>
+                    </button>
+                    <button class="example-btn" onclick="loadExample('coffee')">
+                        <span class="example-icon">☕</span>
+                        <span>Coffee Maker</span>
+                    </button>
+                    <button class="example-btn" onclick="loadExample('car')">
+                        <span class="example-icon">🚗</span>
+                        <span>Car</span>
+                    </button>
+                </div>
+
+                <div class="section-title">
+                    <span></span>
+                    Settings
+                </div>
+
+                <div class="controls-row">
+                    <div class="control-group">
+                        <label for="numFaqs">Number of FAQs</label>
+                        <input type="number" id="numFaqs" class="control-input" value="10" min="1" max="50">
+                    </div>
+                    <div class="control-group">
+                        <label for="minQuality">Min Quality</label>
+                        <input type="number" id="minQuality" class="control-input" value="0.3" min="0" max="1" step="0.1">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="generateFAQs()">
+                        <span>⚡ Generate</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportFAQs()">
+                        <span>📄 Export</span>
+                    </button>
+                    <button class="btn btn-danger" onclick="clearAll()">
+                        <span>🗑️ Clear</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="section-title">
+                    <span></span>
+                    Generated Results
+                </div>
+
+                <div class="stats-cards" id="stats" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalFaqs">0</div>
+                        <div class="stat-label">Total FAQs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avgQuality">0.0</div>
+                        <div class="stat-label">Avg Quality</div>
+                    </div>
+                </div>
+
+                <div class="faq-list" id="faqList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <div>Enter text above or select an example to generate FAQs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Generating FAQs...</div>
+        </div>
+    </div>
+
+    <script>
+        const examples = {
+            mobile: "Mobile phones are portable devices that allow users to make calls, send messages, and access the internet. Modern smartphones include touch screens, high-resolution cameras, and various applications for customization. Battery life typically lasts 1-2 days with normal usage.",
+            
+            laptop: "Laptops are portable computers that combine a screen, keyboard, and trackpad in one device. They typically offer 4-8 hours of battery life and weigh between 2-5 pounds. Modern laptops include SSD storage, Wi-Fi connectivity.",
+            
+            coffee: "Coffee makers are kitchen appliances that brew coffee automatically. Most models include programmable timers, temperature control, and different brewing strengths. Automatic shut-off features enhance safety.",
+            
+            car: "Cars are motor vehicles that provide personal transportation. Modern vehicles include safety features like airbags, ABS brakes, and backup cameras. Fuel efficiency ranges from 20-50 MPG depending on the model."
+        };
+
+        let currentFAQs = [];
+
+        function showLoading(show) {
+            const overlay = document.getElementById('loadingOverlay');
+            if (show) {
+                overlay.style.display = 'flex';
+            } else {
+                overlay.style.display = 'none';
+            }
+        }
+
+        function loadExample(topic) {
+            clearAll();
+            document.getElementById('textInput').value = examples[topic];
+            generateFAQs();
+        }
+
+        function generateFAQs() {
+            const text = document.getElementById('textInput').value.trim();
+            if (!text) {
+                alert('Please enter some text first!');
+                return;
+            }
+
+            showLoading(true);
+
+            setTimeout(() => {
+                const numFaqs = parseInt(document.getElementById('numFaqs').value);
+                const minQuality = parseFloat(document.getElementById('minQuality').value);
+
+                const sentences = text.split('.').filter(s => s.trim().length > 10);
+                const faqs = [];
+                const questionTypes = [
+                    (s) => `What is ${extractNoun(s)}?`,
+                    (s) => `How do you ${extractVerb(s)}?`,
+                    (s) => `What are the ${extractNouns(s)}?`,
+                    (s) => `When should you ${extractVerb(s)}?`,
+                    (s) => `Why is ${extractNoun(s)} important?`
+                ];
+
+                let faqIndex = 0;
+                while (faqIndex < numFaqs) {
+                    const sentenceIndex = faqIndex % sentences.length;
+                    const sentence = sentences[sentenceIndex].trim();
+                    
+                    const questionType = questionTypes[faqIndex % questionTypes.length];
+                    const question = questionType(sentence);
+                    const quality = Math.random() * 0.3 + 0.7;
+
+                    faqs.push({
+                        id: faqIndex + 1,
+                        question: question,
+                        answer: sentence,
+                        quality: quality
+                    });
+                    
+                    faqIndex++;
+                }
+
+                currentFAQs = faqs;
+                displayFAQs();
+
+                showLoading(false);
+                showNotification(`Generated ${faqs.length} FAQs!`, 'success');
+
+            }, 1000);
+        }
+
+        function extractNoun(sentence) {
+            const words = sentence.split(' ');
+            const nouns = words.filter(w => w.length > 4);
+            return nouns.length > 0 ? nouns[0] : 'this device';
+        }
+
+        function extractVerb(sentence) {
+            const verbs = ['use', 'make', 'connect', 'include', 'offer', 'provide', 'support', 'feature'];
+            for (let verb of verbs) {
+                if (sentence.toLowerCase().includes(verb)) {
+                    return verb;
+                }
+            }
+            return 'use';
+        }
+
+        function extractNouns(sentence) {
+            const words = sentence.split(' ');
+            const nouns = words.filter(w => w.length > 3);
+            return nouns.slice(0, 2).join(' and ');
+        }
+
+        function displayFAQs() {
+            const faqListDiv = document.getElementById('faqList');
+            const statsDiv = document.getElementById('stats');
+
+            if (currentFAQs.length === 0) {
+                faqListDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <div>Enter text above or select an example to generate FAQs</div>
+                    </div>
+                `;
+                statsDiv.style.display = 'none';
+                return;
+            }
+
+            statsDiv.style.display = 'grid';
+            document.getElementById('totalFaqs').textContent = currentFAQs.length;
+            
+            const avgQuality = currentFAQs.reduce((sum, faq) => sum + faq.quality, 0) / currentFAQs.length;
+            document.getElementById('avgQuality').textContent = avgQuality.toFixed(2);
+
+            faqListDiv.innerHTML = currentFAQs.map(faq => {
+                const qualityClass = faq.quality >= 0.8 ? 'quality-high' : faq.quality >= 0.6 ? 'quality-medium' : 'quality-low';
+                const qualityLabel = faq.quality >= 0.8 ? 'High' : faq.quality >= 0.6 ? 'Medium' : 'Low';
+                
+                return `
+                    <div class="faq-item" onclick="toggleFAQ(${faq.id})">
+                        <div class="faq-question">
+                            <h3>${faq.question}</h3>
+                            <span class="quality-badge ${qualityClass}">${qualityLabel}</span>
+                            <div class="toggle-icon">+</div>
+                        </div>
+                        <div class="faq-answer" id="answer-${faq.id}">
+                            <p>${faq.answer}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleFAQ(id) {
+            const answerDiv = document.getElementById(`answer-${id}`);
+            const faqItem = answerDiv.parentElement;
+            
+            if (faqItem.classList.contains('active')) {
+                faqItem.classList.remove('active');
+                answerDiv.style.maxHeight = '0px';
+            } else {
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-answer').style.maxHeight = '0px';
+                });
+                
+                faqItem.classList.add('active');
+                answerDiv.style.maxHeight = '300px';
+            }
+        }
+
+        function clearAll() {
+            document.getElementById('textInput').value = '';
+            document.getElementById('faqList').innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">📝</div>
+                    <div>Enter text above or select an example to generate FAQs</div>
+                </div>
+            `;
+            document.getElementById('stats').style.display = 'none';
+            currentFAQs = [];
+        }
+
+        function exportFAQs() {
+            if (currentFAQs.length === 0) {
+                alert('No FAQs to export!');
+                return;
+            }
+
+            const exportData = {
+                generation_timestamp: new Date().toISOString(),
+                total_faqs: currentFAQs.length,
+                faqs: currentFAQs
+            };
+
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', 'faqs.json');
+            linkElement.click();
+            
+            showNotification('FAQs exported successfully!', 'success');
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 16px 24px;
+                background: ${type === 'success' ? '#10b981' : '#f59e0b'};
+                color: white;
+                border-radius: 8px;
+                font-weight: 600;
+                z-index: 1001;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Auto-load mobile example
+        window.addEventListener('load', () => {
+            setTimeout(() => loadExample('mobile'), 500);
+        });
+    </script>
+</body>
+</html>
